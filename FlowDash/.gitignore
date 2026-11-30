@@ -1,0 +1,51 @@
+# --- Python cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Caches de ferramentas ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+
+# --- Build/empacotamento ---
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# --- Ambientes/segredos ---
+.venv/
+venv/
+.env
+.env.*
+.streamlit/        # secrets.toml fica fora do Git
+
+# --- OS/IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Logs ---
+*.log
+
+# --- Pastas locais do app (sem ponto) ---
+streamlit/
+
+# --- Dados: ignore tudo em data/ exceto o template ---
+data/**
+!data/
+!data/flowdash_template.db
+!data/.gitkeep
+
+# (Extra) Se houver regra global para *.db, garante o template:
+*.db
+!data/flowdash_template.db
+.streamlit/secrets.toml
+
+# --- Claude Code context (local only) ---
+.claude.md

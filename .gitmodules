@@ -1,6 +1,0 @@
-[submodule "argus-portfolio"]
-	path = argus-portfolio
-	url = https://github.com/alexmabud/argus-portfolio.git
-[submodule "FlowDash"]
-	path = FlowDash
-	url = https://github.com/alexmabud/FlowDash.git

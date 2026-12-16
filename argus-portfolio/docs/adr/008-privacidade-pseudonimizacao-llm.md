@@ -1,7 +1,7 @@
 # ADR 008 — Privacidade ao usar LLM de terceiro: minimizar, pseudonimizar, auditar
 
 ## Status
-Aceito (design fechado; implementação em curso — tarefas 16 e 21)
+Aceito e implementado
 
 ## Contexto
 O sistema guarda dado pessoal sensível (identificação, localização,

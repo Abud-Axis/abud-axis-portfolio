@@ -5,22 +5,10 @@ natural; o sistema consulta a base inteira e responde com **fontes
 clicáveis**, abrindo um **grafo de vínculos** quando a pergunta é sobre
 ligações entre pessoas.
 
-> **Status (25/11/2026) — design fechado, implementação em curso.**
-> Este documento descreve o sistema projetado (spec v3, 23 tarefas
-> verticais). O código do Trace não está neste repositório: ele vive no
-> repositório privado, em branches de feature, e a parte de IA ainda não
-> foi construída. A tabela abaixo diz exatamente o que existe hoje.
-
-| Grupo | Conteúdo | Tarefas | Situação |
-|---|---|---|---|
-| **A. Grafo (sem IA)** | Categoria "local da abordagem", vizinhança de uma pessoa, caminho mais curto, painel de evidências | 01–04 | 01 e 02 **implementadas e testadas** (18 testes só na vizinhança); **03 é a próxima a ser construída**; 04 a seguir |
-| **B. Chat sem IA** | Roteamento por regras, busca por nome/placa/CPF/endereço/veículo/rosto, local da abordagem estruturado | 05–09, 22–23 | Especificado |
-| **C. Texto livre** | Embeddings das observações, backfill, busca híbrida, medição | 10–14 | Especificado |
-| **D. IA** | Cliente de LLM, ferramentas, laço do orquestrador, teto de gasto, medição, LGPD | 15–21 | Especificado; critérios de aceite e plano de medição definidos |
-
-A ordem **A → B → C → D** é deliberada: tudo o que não precisa de IA é
-construído antes, porque (1) é o *fallback* quando a IA está indisponível e
-(2) cria as ferramentas que o orquestrador vai chamar.
+> **Status: pronto e em produção (dezembro de 2026).** O grafo, o chat sem
+> IA, a busca em texto livre e o orquestrador com LLM foram entregues. A
+> avaliação, com números e limites, está em
+> [argus-trace-portfolio](../../argus-trace-portfolio/docs/avaliacao.md).
 
 ## O problema
 
@@ -146,13 +134,14 @@ prioridade sobre sensação de velocidade.
 
 ## Grafo de vínculos
 
-Três fontes de aresta, cada uma com sua origem na resposta:
+Quatro fontes de aresta, cada uma com sua origem na resposta:
 
 | Fonte | Origem | Como nasce |
 |---|---|---|
 | Relacionamento materializado | `automatica_abordagem` | Coocorrência em abordagem; frequência por UPSERT |
 | Vínculo manual | `manual` | Afirmado pelo operador (inclui comprador/vendedor com item) |
 | Evidência compartilhada | `automatica_evidencia` | Foto de evidência com pessoa vinculada e categoria |
+| Observação | `observacao` | Pessoa marcada com `@` no texto de uma observação |
 
 - **Duas modalidades**: exploração livre (vizinhança direta, expansão
   *lazy* por nó, sem teto de níveis) e **caminho mais curto** entre duas
@@ -168,7 +157,7 @@ Três fontes de aresta, cada uma com sua origem na resposta:
   filtro liga/desliga cada fonte; nó com evidência grave destacado; se um
   filtro esconder o caminho, a tela avisa.
 
-**Lição já aprendida na implementação (tarefa 02):** carregar a entidade
+**Lição aprendida na implementação:** carregar a entidade
 `Pessoa` inteira para montar um nó disparava **38 a 49 consultas** por
 requisição (relacionamentos do modelo carregados automaticamente). A
 solução foi ler só as colunas do nó — e **travar com um teste que conta as
@@ -183,21 +172,17 @@ mais curto e para as ferramentas da IA.
 - **Busca híbrida**: palavra-chave (`pg_trgm`) **e** significado — a
   semântica não substitui a busca lexical, complementa.
 - **Ocorrências em PDF** entram como fonte **secundária e rotulada**.
-- **Medir antes de confiar**: o limiar de similaridade do código existente
-  nunca foi medido sobre notas curtas reais. O plano é ~20 perguntas com
-  resposta conhecida, rodadas localmente sobre uma cópia dos dados (sem
-  envio externo), medindo acerto no topo antes de depender da busca
-  semântica.
+- **Medido antes de confiar**: 15 perguntas com resposta conhecida, em cópia
+  local (sem envio externo). A resposta certa apareceu entre as 5 primeiras
+  em 73% dos casos, com limiar 0,30.
 
 ## Custo e resiliência
 
 - **Provedor atrás de uma interface (`LLMClient`)**: trocar modelo ou
   provedor é configuração, e os testes usam um cliente simulado.
-- **Modelo escolhido por medição**, não por preferência: começa pelo
-  menor da família (Claude Haiku) e só sobe para o médio (Sonnet) se a
-  avaliação reprovar na orquestração. Ordem de grandeza estimada: fração
-  de centavo a poucos centavos de dólar por pergunta composta — a confirmar
-  com a medição.
+- **Modelo escolhido por medição**, não por preferência: o menor da
+  família (Claude Haiku) ficou, porque o médio (Sonnet) custou 18 vezes
+  mais na avaliação e não acertou mais.
 - **Teto de gasto em três camadas**:
   1. *por pergunta*: máximo de rodadas de ferramenta (8), de tokens e de
      tempo (~30 s; passou, devolve `parcial` com o que já achou);
@@ -238,7 +223,7 @@ mitigações são obrigatórias e testadas:
 | Orquestração errada (ferramenta ou argumento) | Argumentos validados contra lista fechada; medição prévia com ~50 perguntas; subir de modelo se necessário |
 | Vínculo fraco parecendo forte | Origem em cada aresta, tracejado × sólido, filtro por tipo |
 
-## Como a qualidade será medida
+## Como a qualidade é medida
 
 1. **Unitários sem rede**: `LLMClient` simulado verifica que só as
    ferramentas permitidas existem, que a cadeia da pergunta-guia é
@@ -249,22 +234,22 @@ mitigações são obrigatórias e testadas:
    compostas, ambíguas e **sem resposta**) com a ferramenta/resultado
    esperado; mede-se acerto, custo e tempo por pergunta. **A medição decide
    Haiku × Sonnet.**
-4. **Busca semântica**: ~20 perguntas com resposta conhecida em cópia local
+4. **Busca semântica**: 15 perguntas com resposta conhecida em cópia local
    dos dados.
 5. **Contrato de resposta tipado** (`texto`, `lista_registros`, `grafo`,
    `pergunta_acompanhamento`, `parcial`, `nao_encontrado`) — cada tipo é
    testável isoladamente.
 
-## Como está sendo construído
+## Como foi construído
 
-- **23 tarefas verticais** (cada uma atravessa banco, serviço e endpoint e
-  é demonstrável sozinha), em **4 branches de feature** na ordem A→D.
+- **Tarefas verticais** (cada uma atravessa banco, serviço e endpoint e
+  é demonstrável sozinha), em branches de feature.
 - Tarefas marcadas **AFK** (o assistente executa sozinho) ou **HITL**
   (exigem decisão humana: chave de API e limite de gasto, autorização
   institucional, migração em produção, medição).
 - Cada tarefa: spec → teste primeiro → verificação com evidência →
-  commit. Rotas nascem atrás de uma **chave de funcionalidade desligada**;
-  só ligam depois da tarefa de LGPD e segurança.
+  commit. Rotas nasceram atrás de uma **chave de funcionalidade desligada**;
+  ligadas só depois da tarefa de LGPD e segurança.
 - Fase 2 (futura): cadastro conversado — a IA só extrai campos, o código
   valida e grava após confirmação. Fase 3: demais cadastros, mesma regra.
 

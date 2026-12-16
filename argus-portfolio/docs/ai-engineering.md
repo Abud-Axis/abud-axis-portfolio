@@ -14,12 +14,12 @@ vem dessa frase.
 | Peça | Tecnologia | Onde roda | Situação |
 |---|---|---|---|
 | Reconhecimento facial | InsightFace `buffalo_l`, embedding 512-d, busca por cosseno no pgvector (HNSW) | Servidor próprio (worker + API, CPU) | **Em produção** |
-| Embeddings de texto | SentenceTransformers MiniLM multilíngue, 384-d, cache em Redis | Servidor próprio | **Em produção** (ocorrências); estendido às observações no Trace |
+| Embeddings de texto | SentenceTransformers MiniLM multilíngue, 384-d, cache em Redis | Servidor próprio | **Em produção** (ocorrências e observações) |
 | Busca vetorial | PostgreSQL + pgvector, índices HNSW | Banco próprio | **Em produção** |
 | Pipeline assíncrono de IA | Fila `arq` sobre Redis, 2 workers, métricas de fila | Servidor próprio | **Em produção** |
-| RAG sobre o banco (recuperação híbrida + geração com citação validada) | `pg_trgm` + pgvector + LLM por *tool calling* | Banco próprio + API do provedor | Decisões fechadas ([rag-decisoes.md](rag-decisoes.md)); em construção (Trace, grupos C e D) |
-| Orquestrador de chat | Claude via API (tool calling), ferramentas só de leitura | API do provedor | Projetado em detalhe (Trace, grupo D) |
-| Grafo de vínculos | BFS em lote sobre 3 fontes de aresta | Backend | 1ª fatia implementada (vizinhança); caminho mais curto a seguir |
+| RAG sobre o banco (recuperação híbrida + geração com citação validada) | `pg_trgm` + pgvector + LLM por *tool calling* | Banco próprio + API do provedor | **Em produção** ([rag-decisoes.md](rag-decisoes.md)) |
+| Orquestrador de chat | Claude via API (tool calling), ferramentas só de leitura | API do provedor | **Em produção** (Trace) |
+| Grafo de vínculos | BFS em lote sobre 3 fontes de aresta | Backend | **Em produção** (vizinhança e caminho mais curto) |
 
 Detalhe do orquestrador e do grafo em [argus-trace.md](argus-trace.md).
 
@@ -79,13 +79,13 @@ modelo* em vez de comportamento de código.
 O limiar de similaridade do código de busca por significado das
 ocorrências veio de um valor inicial **nunca medido**. A política do
 projeto é: **só confiar em limiar depois de medir** em perguntas com
-resposta conhecida; até lá, a busca semântica não é exposta como
-funcionalidade e a palavra-chave continua junto.
+resposta conhecida; o limiar 0,30 foi escolhido por medição e a
+palavra-chave continua junto.
 
-## O que está sendo construído: o Trace
+## O Trace
 
 O [Argus Trace](argus-trace.md) é onde as decisões de engenharia de LLM
-aparecem — e todas já estão especificadas, com critérios de aceite:
+aparecem, implementadas e em produção:
 
 | Decisão | Por quê |
 |---|---|
@@ -105,14 +105,14 @@ aparecem — e todas já estão especificadas, com critérios de aceite:
 
 ## Avaliação de sistemas com LLM
 
-O plano separa quatro tipos de evidência, porque cada um responde a uma
+A avaliação separa quatro tipos de evidência, porque cada um responde a uma
 pergunta diferente:
 
 | Evidência | Pergunta que responde | Como |
 |---|---|---|
 | **Teste determinístico** com cliente simulado | O laço, o teto, o fallback e a validação de citação funcionam? | Unitário, sem rede; **o CI nunca chama a API real** |
 | **Avaliação com modelo real** | O modelo escolhe as ferramentas e os argumentos certos? | ~50 perguntas sintéticas (simples, compostas, ambíguas, **sem resposta**) com resultado esperado; mede acerto, custo e tempo |
-| **Medição de recuperação** | A busca por significado acha o que deveria? | ~20 perguntas com resposta conhecida, em cópia local dos dados |
+| **Medição de recuperação** | A busca por significado acha o que deveria? | 15 perguntas com resposta conhecida, em cópia local dos dados |
 | **Auditoria em produção** | O que os usuários realmente perguntam? | Log de caminho seguido, ferramentas e perguntas sem resposta |
 
 Incluir perguntas **sem resposta** na avaliação é essencial: mede se o

@@ -6,10 +6,9 @@ resposta em dados recuperados do próprio banco**: é um sistema de
 decisões tomadas em cada etapa do pipeline, as alternativas descartadas e
 o porquê.
 
-> **Status:** design fechado (spec v3); implementação em curso. A busca
-> por significado em textos livres está no grupo C das tarefas e o
-> orquestrador no grupo D — ver [argus-trace.md](argus-trace.md). As
-> decisões abaixo são as que governam essa construção.
+> **Status:** implementado e em produção. Ver
+> [argus-trace.md](argus-trace.md). As decisões abaixo são as que
+> governaram a construção.
 
 ## Visão geral do pipeline
 
@@ -94,7 +93,7 @@ mais novo costuma ser o mais relevante.
 
 ### 7. Medir antes de confiar
 **Decisão.** A busca por significado só entra no caminho do usuário
-**depois** de medida: ~20 perguntas com resposta conhecida, em cópia
+**depois** de medida: 15 perguntas com resposta conhecida, em cópia
 local dos dados, medindo acerto no topo. O limiar de similaridade
 herdado do código anterior **nunca foi medido** e não é tratado como
 verdade.
@@ -150,14 +149,14 @@ sem IA quando a API falha ou o orçamento acaba. Ver
 a geração é a parte cara e opcional. Separar as duas mantém a busca
 funcionando quando o LLM não está.
 
-## Como a qualidade do RAG será avaliada
+## Como a qualidade do RAG é avaliada
 
 Recuperação e geração são avaliadas **separadamente** — misturá-las
 esconde onde está o erro:
 
 | O que se mede | Como |
 |---|---|
-| **Recuperação** (a busca achou os registros certos?) | ~20 perguntas com resposta conhecida em cópia local; acerto no topo-*k*, com e sem a parte semântica, para provar que o híbrido paga seu custo |
+| **Recuperação** (a busca achou os registros certos?) | 15 perguntas com resposta conhecida em cópia local; acerto no topo-*k*, com e sem a parte semântica, para provar que o híbrido paga seu custo |
 | **Escolha de ferramentas** (o modelo recuperou da forma certa?) | ~50 perguntas sintéticas com ferramenta e resultado esperados, incluindo compostas e ambíguas |
 | **Fidelidade** (a resposta só diz o que foi recuperado?) | Teste determinístico da validação de citação: ID forjado é descartado |
 | **Recusa correta** (sabe dizer "não sei"?) | Perguntas **sem resposta** no conjunto de avaliação |

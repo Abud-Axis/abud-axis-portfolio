@@ -1,7 +1,7 @@
 # ADR 007 — Roteamento em cascata: IA só quando necessária
 
 ## Status
-Aceito (design fechado; implementação em curso)
+Aceito e implementado
 
 ## Contexto
 Chamar um LLM para toda mensagem do chat seria caro, lento e frágil: se a

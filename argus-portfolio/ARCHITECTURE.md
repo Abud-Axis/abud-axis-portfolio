@@ -159,7 +159,7 @@ Alertas de produção são código, não configuração solta:
   ([`watchdog.py`](code-samples/monitoring/watchdog.py)).
 - **Relatório diário** no Telegram com o resumo de saúde do sistema.
 
-## Argus Trace (em construção)
+## Argus Trace
 
 Uma camada nova sobre os mesmos componentes: um **chat com roteamento em
 cascata** (rosto → SQL → LLM) e um **orquestrador de LLM com ferramentas

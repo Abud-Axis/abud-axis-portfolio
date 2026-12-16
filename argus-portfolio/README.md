@@ -60,7 +60,7 @@ Medidos no repositório privado (novembro/2026):
   com UPSERT e frequência/histórico de cada vínculo.
 - **Ficha da pessoa em PDF** com marca d'água rastreável, gerada em
   background.
-- **Argus Trace (em construção)**: chat em linguagem natural sobre a base
+- **Argus Trace**: chat em linguagem natural sobre a base
   inteira, com orquestração por LLM e grafo de vínculos — ver
   [docs/argus-trace.md](docs/argus-trace.md).
 - **Conformidade LGPD**: criptografia em repouso, trilha de auditoria,
@@ -89,7 +89,7 @@ Medidos no repositório privado (novembro/2026):
 | Backend | Python 3.14 (3.11+ suportado) · FastAPI · SQLAlchemy 2.0 async · Alembic · Pydantic v2 · Gunicorn |
 | Banco | PostgreSQL 16 com pgvector, PostGIS e pg_trgm |
 | Filas e cache | Redis · `arq` (workers assíncronos) |
-| IA | SentenceTransformers (busca semântica multilíngue, 384 dim) · InsightFace `buffalo_l` (rosto, 512 dim) · pgvector HNSW · Claude via API com *tool calling* (Trace, em construção) |
+| IA | SentenceTransformers (busca semântica multilíngue, 384 dim) · InsightFace `buffalo_l` (rosto, 512 dim) · pgvector HNSW · Claude via API com *tool calling* (Argus Trace) |
 | Frontend | PWA sem build step: HTML · Alpine.js · CSS próprio (design system escuro) · IndexedDB (Dexie) · Service Worker |
 | Storage | S3-compatível (MinIO) |
 | Observabilidade | Prometheus · Grafana · blackbox exporter · alertas no Telegram · watchdog independente |
@@ -97,14 +97,13 @@ Medidos no repositório privado (novembro/2026):
 | Segurança no CI | Bandit · pip-audit · TruffleHog · revisão de segurança automática em PR |
 | Entrega | Docker Compose · GitHub Actions · deploy self-hosted (Oracle Cloud) · backup em 3 camadas |
 
-## Em andamento: Argus Trace
+## Argus Trace
 
-Chat em linguagem natural que consulta toda a base e abre a **teia de
-vínculos** entre pessoas. Design fechado (spec v3, 23 tarefas verticais);
-**as duas primeiras fatias do grafo já estão implementadas e testadas** e a
-parte de IA vem depois, na ordem definida.
+Chat em linguagem natural que consulta a base e abre a **teia de
+vínculos** entre pessoas. **Pronto e em produção.** Detalhes e código em
+[argus-trace-portfolio/](../argus-trace-portfolio/).
 
-O que o design resolve, e onde ler:
+O que o projeto resolve, e onde ler:
 
 - **IA só quando necessária** — roteamento em cascata foto → SQL → LLM,
   com fallback sem IA ([ADR 007](docs/adr/007-roteamento-ia-so-quando-necessaria.md)).
@@ -118,7 +117,7 @@ O que o design resolve, e onde ler:
   (incluindo "sem resposta") e medição de recuperação.
 
 A IA continua obedecendo a regra do projeto: só organiza dados existentes,
-nunca inventa fatos. Status exato por tarefa em
+nunca inventa fatos. Visão completa em
 [docs/argus-trace.md](docs/argus-trace.md).
 
 ## RAG no Argus Trace: decisões
@@ -143,7 +142,7 @@ estão em [docs/rag-decisoes.md](docs/rag-decisoes.md). As principais:
 | **Avaliação** | Recuperação e geração medidas **separadamente**, incluindo perguntas **sem resposta** |
 | **Resiliência** | Roteamento foto → SQL → LLM e fallback sem IA: a recuperação funciona sem o LLM |
 
-> Status: design fechado, implementação em curso (ver
+> Status: implementado e em produção (ver
 > [docs/argus-trace.md](docs/argus-trace.md)).
 
 ## Sobre

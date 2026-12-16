@@ -1,7 +1,7 @@
 # ADR 006 — Orquestrador de LLM com ferramentas somente de leitura
 
 ## Status
-Aceito (design fechado; implementação em curso — ver [argus-trace.md](../argus-trace.md))
+Aceito e implementado
 
 ## Contexto
 O chat do Trace precisa responder perguntas **compostas** ("caminho entre

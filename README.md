@@ -4,8 +4,8 @@ Projetos da **Abud Axis Soluções em Tecnologia**: software com **AI Engineerin
 
 | Projeto | O que é | Principais tecnologias |
 |---|---|---|
-| [**Argus AI**](argus-portfolio/) | Plataforma de apoio operacional com IA para equipes de campo | Python, FastAPI, PostgreSQL, pgvector, PostGIS, Redis, Docker |
 | [**Argus Trace**](argus-trace-portfolio/) | Agente de IA que responde perguntas em linguagem natural sobre a base do Argus, com grafo de vínculos | Claude (tool calling), pgvector, FastAPI, evals |
+| [**Argus AI**](argus-portfolio/) | Plataforma de apoio operacional com IA para equipes de campo | Python, FastAPI, PostgreSQL, pgvector, PostGIS, Redis, Docker |
 | [**FlowDash**](FlowDash/) | Fluxo de caixa, dashboard financeiro e PDV para loja física | Python, Streamlit, SQLite |
 
 ---

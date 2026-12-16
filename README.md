@@ -10,6 +10,12 @@ Projetos da **Abud Axis Soluções em Tecnologia**: software com **AI Engineerin
 
 ---
 
+## [Argus Trace](argus-trace-portfolio/)
+
+O módulo de **engenharia de IA** do Argus: agente com *tool calling*, citação validada pelo código, pseudonimização, teto de gasto e avaliação de modelos. Pronto e em produção.
+
+➡️ [Ver o projeto](argus-trace-portfolio/)
+
 ## [Argus AI](argus-portfolio/)
 
 Sistema de apoio operacional com inteligência artificial. Funciona como memória inteligente de equipe: registro rápido de abordagens em campo, consulta de histórico, busca por reconhecimento facial e análise geoespacial.
@@ -17,12 +23,6 @@ Sistema de apoio operacional com inteligência artificial. Funciona como memóri
 Esta pasta é o **portfólio curado** do projeto, com o que pode ser mostrado publicamente.
 
 ➡️ [Ver o projeto](argus-portfolio/)
-
-## [Argus Trace](argus-trace-portfolio/)
-
-O módulo de **engenharia de IA** do Argus: agente com *tool calling*, citação validada pelo código, pseudonimização, teto de gasto e avaliação de modelos. Pronto e em produção.
-
-➡️ [Ver o projeto](argus-trace-portfolio/)
 
 ## [FlowDash](FlowDash/)
 

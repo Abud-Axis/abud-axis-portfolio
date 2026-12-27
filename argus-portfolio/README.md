@@ -1,4 +1,6 @@
-# Argus AI
+<p align="center">
+  <img src="docs/assets/argus-logo.png" alt="Argus" width="480" />
+</p>
 
 Sistema de apoio operacional com IA para equipes de patrulhamento —
 memória operacional da guarnição: abordagens, ocorrências, reconhecimento

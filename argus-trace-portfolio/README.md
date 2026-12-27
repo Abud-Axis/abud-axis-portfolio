@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../argus-portfolio/docs/assets/argus-logo.png" alt="Argus" width="480" />
+</p>
+
 # Argus Trace
 
 **Agente de IA que responde perguntas em linguagem natural sobre uma base operacional e desenha a teia de vínculos entre pessoas.**

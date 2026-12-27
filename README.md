@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Abud-Axis/.github/main/profile/abud-axis-banner.png" alt="Abud Axis Soluções em Tecnologia" width="100%">
+</p>
+
 # Abud Axis | Portfólio
 
 Projetos da **Abud Axis Soluções em Tecnologia**: software com **AI Engineering**, **RAG**, **agentes de IA**, **automação** e backend em **Python**.

@@ -41,18 +41,20 @@ Dados das capturas são fictícios (demonstração).
 |---|---|
 | <img src="docs/screenshots/nova-abordagem.png" alt="Tela de nova abordagem" width="360"> | <img src="docs/screenshots/consulta-operacional.png" alt="Tela de consulta operacional" width="360"> |
 
+A tela de consulta da captura é anterior ao Argus Trace, que a substituiu no menu inicial.
+
 ## O sistema em números
 
-Medidos no repositório privado (novembro/2026):
+Medidos no repositório privado (dezembro/2026):
 
 | Métrica | Valor |
 |---|---|
-| Código de aplicação (`app/`) | ~23 mil linhas Python em 128 módulos |
-| Testes automatizados | 154 arquivos, mais de 1.200 funções de teste (unitários, integração e e2e de navegador) |
-| Endpoints HTTP | 87, versionados em `/api/v1` |
-| Migrations de banco (Alembic) | 49 |
+| Código de aplicação (`app/`) | ~37 mil linhas Python em 168 módulos |
+| Testes automatizados | 280 arquivos, mais de 2.400 funções de teste (unitários, integração e e2e de navegador) |
+| Endpoints HTTP | 96, versionados em `/api/v1` |
+| Migrations de banco (Alembic) | 53 |
 | Regras de alerta em produção | 23, todas testadas no CI |
-| Histórico | ~1.660 commits desde fevereiro de 2026, um único mantenedor |
+| Histórico | ~2.050 commits desde fevereiro de 2026, um único mantenedor |
 
 ## Principais funcionalidades
 
@@ -64,12 +66,11 @@ Medidos no repositório privado (novembro/2026):
   (raio, mapa de calor) e fuzzy (nomes com erro de digitação).
 - **Mapa de relacionamentos** entre pessoas abordadas juntas, materializado
   com UPSERT e frequência/histórico de cada vínculo.
-- **Ficha da pessoa em PDF** com marca d'água rastreável, gerada em
-  background.
+- **Ficha da pessoa em PDF** com marca d'água rastreável.
 - **Argus Trace**: chat em linguagem natural sobre a base
   inteira, com orquestração por LLM e grafo de vínculos — ver
   [docs/argus-trace.md](docs/argus-trace.md).
-- **Conformidade LGPD**: criptografia em repouso, trilha de auditoria,
+- **Proteção de dados (LGPD)**: criptografia em repouso, trilha de auditoria,
   exclusão lógica e retenção controlada.
 - **Painel analítico e relatórios** com mapa de contadores por região.
 
@@ -100,7 +101,7 @@ Medidos no repositório privado (novembro/2026):
 | Storage | S3-compatível (MinIO) |
 | Observabilidade | Prometheus · Grafana · blackbox exporter · alertas no Telegram · watchdog independente |
 | Qualidade | pytest (async) · Playwright (e2e) · Ruff · mypy · promtool |
-| Segurança no CI | Bandit · pip-audit · TruffleHog · revisão de segurança automática em PR |
+| Segurança no CI | Bandit · pip-audit · TruffleHog |
 | Entrega | Docker Compose · GitHub Actions · deploy self-hosted (Oracle Cloud) · backup em 3 camadas |
 
 ## Argus Trace

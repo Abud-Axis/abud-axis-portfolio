@@ -35,7 +35,7 @@ Verificação com evidência → Revisão → Simplificação → Entrega
 | E2E de frontend | Arquivos JS reais num Chromium headless, API estubada | Playwright |
 | Observabilidade | Comportamento das regras de alerta | promtool |
 
-Mais de 1.200 funções de teste. Algumas decisões que valem registro:
+Mais de 2.400 funções de teste. Algumas decisões que valem registro:
 
 - **Testes de infraestrutura como código**: a ordem das etapas do script
   de deploy, a configuração do bot de dependências e as regras de alerta

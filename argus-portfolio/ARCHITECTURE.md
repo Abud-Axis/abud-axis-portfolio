@@ -39,7 +39,7 @@ flowchart LR
 |---|---|
 | **PWA** | Interface de campo. Funciona offline (IndexedDB + Service Worker) e sincroniza quando a conexão volta. Sem build step: JS puro + Alpine.js, servido como arquivos estáticos. |
 | **API** | Camada HTTP assíncrona: cadastro, consulta, busca, relatórios. Nunca executa trabalho pesado no caminho da requisição. |
-| **Workers (arq)** | Tarefas caras e assíncronas por natureza: embedding facial, miniaturas, geração de PDF. Duas instâncias, monitoradas individualmente. |
+| **Workers (arq)** | Tarefas caras e assíncronas por natureza: embedding facial, miniaturas, leitura de boletins em PDF, embeddings de texto. Duas instâncias, monitoradas individualmente. |
 | **PostgreSQL** | Fonte única de verdade, incluindo busca vetorial, geoespacial e fuzzy (ver abaixo). |
 | **Redis** | Fila de jobs, cache de embeddings de busca e ponte de métricas do worker para a API. |
 | **Storage S3** | Fotos e mídias, em volume dedicado. A API serve as imagens por um proxy próprio que valida a sessão antes de buscar no storage — o bucket nunca fica exposto. |
@@ -55,9 +55,9 @@ Router (HTTP)  →  Service (regra de negócio)  →  Repository (acesso a dados
 - **Service** nunca depende do framework HTTP — pode ser testado e
   reutilizado isoladamente (ex.: pelo worker de background).
 - **Repository** concentra as queries; o restante do código não escreve SQL.
-- Toda leitura de dado sensível passa por um filtro de contexto que
-  restringe o escopo ao da guarnição do usuário — nenhuma query de
-  aplicação lê fora desse escopo por padrão.
+- O escopo de leitura é decidido por regra explícita: parte dos dados é
+  compartilhada entre equipes (como a ficha de pessoa) e parte pode ser
+  isolada por equipe ou batalhão, por chaves de configuração.
 - **Async de ponta a ponta**: `asyncpg` + SQLAlchemy 2.0 async.
 
 ## Fluxo: cadastro de abordagem em campo

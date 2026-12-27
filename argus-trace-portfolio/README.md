@@ -7,8 +7,12 @@
 ![Claude](https://img.shields.io/badge/LLM-Claude%20Haiku%20%7C%20tool%20calling-D97757)
 ![pgvector](https://img.shields.io/badge/PostgreSQL%2016-pgvector%20%7C%20pg__trgm-4169E1?logo=postgresql&logoColor=white)
 ![Status](https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-brightgreen)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-propriet%C3%A1ria-red)
 
 O Argus Trace faz parte do [Argus AI](../argus-portfolio/), um sistema de apoio operacional para equipes de patrulhamento. Esta é uma pasta de portfólio: o código completo é privado. Aqui estão a arquitetura, as decisões, a avaliação e uma seleção do código de IA.
+
+> **Software proprietário.** Publicado apenas para demonstração: a leitura é
+> permitida; o uso, a cópia e a redistribuição não (ver [LICENSE](LICENSE)).
 
 ## O problema
 

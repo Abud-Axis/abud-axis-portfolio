@@ -10,6 +10,7 @@ facial, análise geoespacial e mapa de vínculos entre pessoas.
 ![Redis](https://img.shields.io/badge/Redis-arq-DC382D?logo=redis&logoColor=white)
 ![PWA](https://img.shields.io/badge/PWA-offline--first-5A0FC8)
 ![Status](https://img.shields.io/badge/status-em%20produ%C3%A7%C3%A3o-brightgreen)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-propriet%C3%A1ria-red)
 
 > **Este é um repositório de portfólio.** O sistema completo roda em
 > produção num repositório privado. Aqui há documentação de arquitetura,
@@ -17,6 +18,9 @@ facial, análise geoespacial e mapa de vínculos entre pessoas.
 > real do projeto — sem credenciais, dados operacionais, ou qualquer
 > trecho de autenticação, permissões, criptografia ou multi-tenancy (a
 > parte sensível do sistema fica de fora, por decisão deliberada).
+>
+> **Software proprietário.** Publicado apenas para demonstração: a leitura é
+> permitida; o uso, a cópia e a redistribuição não (ver [LICENSE](LICENSE)).
 
 ## O problema
 
